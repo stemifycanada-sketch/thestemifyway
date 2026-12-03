@@ -4,3 +4,8 @@ dist/
 *.tsbuildinfo
 .env
 .env.*
+!.env.example
+.data/
+coverage/
+artifacts/
+test-results/
