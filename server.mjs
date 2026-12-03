@@ -4,6 +4,7 @@ import { createMailer } from './server/mail.mjs'
 import { createApp } from './server/app.mjs'
 import { processZoomEvents, maintenance } from './server/zoom.mjs'
 import { learningMaintenance } from './server/learning.mjs'
+import { playMaintenance } from './server/play.mjs'
 
 const config = loadConfig()
 const db = await connectDatabase(config)
@@ -15,7 +16,7 @@ let working = false
 const worker = setInterval(async () => {
   if (working) return
   working = true
-  try { await processZoomEvents(db); await maintenance(db); await learningMaintenance(db) }
+  try { await processZoomEvents(db); await maintenance(db); await learningMaintenance(db); await playMaintenance(db) }
   catch { console.error('[zoom] Background processing unavailable; receipts remain queued') }
   finally { working = false }
 }, 10000)

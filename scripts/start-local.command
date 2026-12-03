@@ -4,9 +4,9 @@ cd "$(dirname "$0")/.."
 umask 077
 
 fail() { echo "STEMIFY: $*" >&2; exit 1; }
-command -v node >/dev/null 2>&1 || fail "Node.js is missing. Install Node 22.12 or newer before starting."
+command -v node >/dev/null 2>&1 || fail "Node.js is missing. Install Node 22.18 or newer before starting."
 command -v npm >/dev/null 2>&1 || fail "npm is missing. Install Node.js before starting."
-node -e 'const [major, minor] = process.versions.node.split(".").map(Number); process.exit(major > 22 || (major === 22 && minor >= 12) ? 0 : 1)' || fail "Use Node 22.12 or newer."
+node -e 'const [major, minor] = process.versions.node.split(".").map(Number); process.exit(major > 22 || (major === 22 && minor >= 18) ? 0 : 1)' || fail "Use Node 22.18 or newer."
 
 # The check reads configuration without opening or migrating the database.
 portal_url=$(node --env-file-if-exists=.env scripts/backup-local.mjs --check-start)

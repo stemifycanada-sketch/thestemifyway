@@ -25,3 +25,7 @@ Homework scores are teacher-reviewed; Wayground scores do not sync automatically
 Use `npm run dev:portal` for the complete local application and `npm run test:backend` for the backend checks. Production requires the environment settings in `.env.example` before this branch is deployed.
 
 For local-only operation without hosting costs, use `scripts/start-local.command`. See [the local portal guide](docs/local-portal.md) for first-admin setup, local account emails, stopping the app, and private backups. The portal stays on this computer; parents on other devices and live Zoom webhooks cannot reach its loopback address.
+
+## Stemify Play
+
+`/play` adds math and science practice missions for Grades 1 to 12 on the same accounts and database as the portal: students play, parents turn practice on and see progress, and the teaching team can read each student's progress. The server issues every round and marks every answer itself. See [the Stemify Play guide](docs/stemify-play/README.md) for how to try it locally, the API and what is left before real families use it. `npm run test:engine` checks the question engine; the practice API is covered by `npm run test:backend`.

@@ -14,7 +14,7 @@ The launcher does not install packages, access a remote database, enable public 
 
 ## One-time setup or an updated build
 
-Use Node.js **22.12 or newer**. Dependencies may already be installed. If the launcher reports missing dependencies, open Terminal in this project folder and run:
+Use Node.js **22.18 or newer**. Dependencies may already be installed. If the launcher reports missing dependencies, open Terminal in this project folder and run:
 
 ```sh
 npm ci --include=dev

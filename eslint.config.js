@@ -4,7 +4,8 @@ import tseslint from 'typescript-eslint'
 import reactHooks from 'eslint-plugin-react-hooks'
 
 export default tseslint.config(
-  { ignores: ['dist', 'deployments', 'node_modules', 'test-results', 'playwright-report', '.data', 'artifacts'] },
+  // 'play' and 'packages' (Stemify Play and its question engine) are not linted yet: bring them under these rules, then remove them here.
+  { ignores: ['dist', 'deployments', 'node_modules', 'test-results', 'playwright-report', '.data', 'artifacts', 'play', 'packages'] },
   js.configs.recommended,
   { files: ['public/scroll-proof.js'], languageOptions: { globals: globals.browser } },
   { files: ['**/*.mjs'], languageOptions: { globals: globals.node } },

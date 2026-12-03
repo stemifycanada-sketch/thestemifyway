@@ -4,7 +4,7 @@ The existing website is preserved. `/portal` adds parent, student and staff view
 
 ## Try it locally
 
-Node 22.12+ is required.
+Node 22.18+ is required.
 
 ```sh
 npm ci --include=dev
